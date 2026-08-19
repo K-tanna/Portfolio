@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Komal Tanna — AI/GenAI Engineer</title>
+<meta name="description" content="Komal Tanna — AI/GenAI Engineer. RAG systems, agentic pipelines, FastAPI backends.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0B1420;
+    --bg-panel:#0F1A2B;
+    --bg-panel-2:#111F33;
+    --grid-line:rgba(130,175,220,0.07);
+    --border:rgba(160,195,230,0.14);
+    --border-strong:rgba(160,195,230,0.28);
+    --amber:#E8A33D;
+    --amber-dim:rgba(232,163,61,0.15);
+    --teal:#3FB8AF;
+    --teal-dim:rgba(63,184,175,0.15);
+    --text-primary:#EDF1F5;
+    --text-secondary:#93A6BA;
+    --text-muted:#5E7188;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-deep);
+    color:var(--text-primary);
+    font-family:var(--font-body);
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:48px 48px;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px var(--amber-dim);}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em;}
+  section{padding:96px 0;border-bottom:1px solid var(--border);}
+  section:last-of-type{border-bottom:none;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:10;
+    background:rgba(11,20,32,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;}
+  .logo{font-family:var(--font-mono);font-size:14px;color:var(--text-primary);letter-spacing:0.02em;}
+  .logo span{color:var(--amber);}
+  .navlinks{display:flex;gap:28px;font-size:13px;font-family:var(--font-mono);color:var(--text-secondary);}
+  .navlinks a:hover{color:var(--amber);}
+
+  /* HERO */
+  .hero{padding-top:88px;padding-bottom:72px;border-bottom:1px solid var(--border);}
+  .hero h1{font-size:44px;line-height:1.15;margin:18px 0 16px;max-width:680px;}
+  .hero h1 .hl{color:var(--amber);}
+  .hero p.sub{font-size:17px;color:var(--text-secondary);max-width:540px;margin-bottom:32px;}
+  .hero-links{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px;}
+  .btn{
+    font-family:var(--font-mono);font-size:13px;
+    border:1px solid var(--border-strong);
+    padding:11px 18px;border-radius:2px;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:border-color .15s, background .15s;
+  }
+  .btn:hover{border-color:var(--amber);background:var(--amber-dim);}
+  .btn.primary{background:var(--amber);color:var(--bg-deep);border-color:var(--amber);font-weight:500;}
+  .btn.primary:hover{background:#f3b356;}
+
+  /* PIPELINE DIAGRAM */
+  .pipeline{
+    background:var(--bg-panel);
+    border:1px solid var(--border);
+    border-radius:4px;
+    padding:28px 24px 22px;
+    overflow-x:auto;
+  }
+  .pipeline-label{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:18px;}
+  svg.flow{display:block;width:100%;min-width:640px;height:auto;}
+  .flow .node-box{fill:var(--bg-panel-2);stroke:var(--border-strong);stroke-width:1;}
+  .flow .node-box.active{stroke:var(--amber);}
+  .flow text{font-family:var(--font-mono);}
+  .flow .label{fill:var(--text-primary);font-size:12px;}
+  .flow .sub{fill:var(--text-muted);font-size:10px;}
+  .flow .dash{stroke:var(--teal);stroke-width:1.5;stroke-dasharray:4 4;fill:none;animation:flow 1.4s linear infinite;}
+  @keyframes flow{to{stroke-dashoffset:-16;}}
+  @media (prefers-reduced-motion:reduce){.flow .dash{animation:none;}}
+
+  /* SECTION HEADERS */
+  .sec-head{margin-bottom:44px;}
+  .sec-head h2{font-size:28px;margin-top:10px;}
+  .sec-head p{color:var(--text-secondary);font-size:15px;max-width:560px;margin-top:8px;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start;}
+  .about-grid p{color:var(--text-secondary);font-size:15px;margin-bottom:16px;max-width:560px;}
+  .about-grid p strong{color:var(--text-primary);font-weight:500;}
+  .facts{border:1px solid var(--border);border-radius:4px;background:var(--bg-panel);}
+  .facts dt{font-family:var(--font-mono);font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:0.06em;padding:14px 18px 2px;}
+  .facts dd{font-size:14px;color:var(--text-secondary);padding:0 18px 14px;border-bottom:1px solid var(--border);}
+  .facts div:last-child dd{border-bottom:none;}
+
+  /* PROJECTS */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .card{
+    border:1px solid var(--border);
+    background:var(--bg-panel);
+    border-radius:4px;
+    padding:24px;
+    display:flex;flex-direction:column;gap:14px;
+    transition:border-color .15s;
+  }
+  .card:hover{border-color:var(--border-strong);}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+  .card h3{font-size:18px;}
+  .card-tag{font-family:var(--font-mono);font-size:10px;color:var(--teal);background:var(--teal-dim);padding:3px 8px;border-radius:2px;white-space:nowrap;text-transform:uppercase;letter-spacing:0.05em;}
+  .card p.desc{color:var(--text-secondary);font-size:13.5px;}
+  .card .decision{font-size:13px;color:var(--text-secondary);border-left:2px solid var(--amber);padding-left:12px;}
+  .card .decision b{color:var(--amber);font-weight:500;display:block;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;}
+  .stack-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;}
+  .chip{font-family:var(--font-mono);font-size:10.5px;color:var(--text-secondary);border:1px solid var(--border);padding:3px 8px;border-radius:2px;}
+  .card-links{display:flex;gap:16px;font-family:var(--font-mono);font-size:12px;margin-top:4px;}
+  .card-links a{color:var(--amber);}
+  .card-links a:hover{text-decoration:underline;}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .skill-block{border:1px solid var(--border);border-radius:4px;padding:20px;background:var(--bg-panel);}
+  .skill-block h4{font-family:var(--font-mono);font-size:12px;color:var(--amber);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;}
+  .skill-block .chip-row{display:flex;flex-wrap:wrap;gap:6px;}
+
+  /* CONTACT */
+  .contact-box{
+    border:1px solid var(--border-strong);
+    background:var(--bg-panel);
+    border-radius:4px;
+    padding:44px;
+    display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;
+  }
+  .contact-box h2{font-size:26px;margin-bottom:8px;}
+  .contact-box p{color:var(--text-secondary);font-size:14px;max-width:380px;}
+  footer{padding:32px;text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--text-muted);}
+
+  @media (max-width:760px){
+    .wrap{padding:0 20px;}
+    .hero h1{font-size:32px;}
+    .about-grid,.proj-grid,.skills-grid{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    section{padding:64px 0;}
+    .contact-box{padding:28px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">komal<span>.</span>tanna</div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Open to work — AI/GenAI Engineer · AI Automation · AI Software Developer &amp; freelance</div>
+    <h1>I build the <span class="hl">systems behind AI features</span> — not just the prompts.</h1>
+    <p class="sub">MCA graduate based in Ahmedabad, India. RAG pipelines, agentic backends, and production-grade FastAPI systems — designed, debugged, and shipped end to end.</p>
+    <div class="hero-links">
+      <a class="btn primary" href="mailto:tannakomal06@gmail.com">Email me →</a>
+      <a class="btn" href="https://github.com/K-tanna" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/komal-tanna-6b3263252" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <div class="pipeline">
+      <div class="pipeline-label">A typical request through one of my systems</div>
+      <svg class="flow" viewBox="0 0 960 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: request flows from client through FastAPI, retrieval, and LLM to response">
+        <g>
+          <rect class="node-box" x="10" y="35" width="110" height="60" rx="3"/>
+          <text class="label" x="65" y="60" text-anchor="middle">Client</text>
+          <text class="sub" x="65" y="76" text-anchor="middle">Telegram / Web</text>
+        </g>
+        <path class="dash" d="M120 65 H198"/>
+        <g>
+          <rect class="node-box active" x="200" y="35" width="120" height="60" rx="3"/>
+          <text class="label" x="260" y="60" text-anchor="middle">FastAPI</text>
+          <text class="sub" x="260" y="76" text-anchor="middle">orchestration</text>
+        </g>
+        <path class="dash" d="M320 65 H398"/>
+        <g>
+          <rect class="node-box" x="400" y="35" width="130" height="60" rx="3"/>
+          <text class="label" x="465" y="60" text-anchor="middle">Retrieval</text>
+          <text class="sub" x="465" y="76" text-anchor="middle">ChromaDB / SQL</text>
+        </g>
+        <path class="dash" d="M530 65 H608"/>
+        <g>
+          <rect class="node-box" x="610" y="35" width="130" height="60" rx="3"/>
+          <text class="label" x="675" y="60" text-anchor="middle">LLM call</text>
+          <text class="sub" x="675" y="76" text-anchor="middle">Claude / Gemini / Groq</text>
+        </g>
+        <path class="dash" d="M740 65 H818"/>
+        <g>
+          <rect class="node-box" x="820" y="35" width="130" height="60" rx="3"/>
+          <text class="label" x="885" y="60" text-anchor="middle">Response</text>
+          <text class="sub" x="885" y="76" text-anchor="middle">tested + logged</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="eyebrow">About</div>
+        <h2 style="margin-top:10px;font-size:26px;">Stack-agnostic, solution-first.</h2>
+        <p>I don't reach for a framework because it's trending — I reach for what a system actually needs. On my <strong>Research Agent</strong>, that meant skipping LangChain entirely and hand-writing the orchestration, because a custom implementation was easier to debug, test, and explain in an interview than a black-box abstraction.</p>
+        <p>My work spans <strong>RAG pipelines, agentic backends, and full-stack AI products</strong> — from a Telegram financial assistant that pulls live SEC filings, to a support-ticket triage system with Slack escalation and a live ops dashboard, to Odoo ERP customizations running in production.</p>
+        <p>I'd rather acknowledge a gap honestly than oversell a fit — that's shaped how I write, how I interview, and how I take on freelance work.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Based in</dt><dd>Ahmedabad, India</dd></div>
+        <div><dt>Education</dt><dd>MCA graduate</dd></div>
+        <div><dt>Core stack</dt><dd>Python, FastAPI, React/Redux, PostgreSQL</dd></div>
+        <div><dt>AI stack</dt><dd>LangGraph, ChromaDB, Claude, Gemini, Groq</dd></div>
+        <div><dt>Also</dt><dd>Odoo ERP (v14 &amp; v17) development</dd></div>
+        <div><dt>Currently</dt><dd>Job searching + freelancing on Fiverr &amp; Upwork</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Selected work</div>
+      <h2>Systems I've designed and shipped</h2>
+      <p>Each one built to be interview-able — I can walk through every architectural decision, not just the output.</p>
+    </div>
+    <div class="proj-grid">
+
+      <div class="card">
+        <div class="card-top"><h3>RAG quiz generator</h3><span class="card-tag">Live</span></div>
+        <p class="desc">Generates quizzes from uploaded documents (.txt/.pdf/.docx) using retrieval-augmented generation. Originally a take-home assignment for Learnyst.</p>
+        <div class="decision"><b>Key decision</b>Ran a post-deployment self-audit and caught a missing persistent disk config and a committed .venv folder before calling it done.</div>
+        <div class="stack-row">
+          <span class="chip">FastAPI</span><span class="chip">React/Vite</span><span class="chip">ChromaDB</span><span class="chip">Gemini</span><span class="chip">76 tests</span>
+        </div>
+        <div class="card-links"><a href="https://quiz-rag-mttp.onrender.com" target="_blank" rel="noopener">Live demo ↗</a></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><h3>AI support triage</h3><span class="card-tag">Portfolio build</span></div>
+        <p class="desc">Classifies and routes incoming support tickets automatically, escalating urgent ones to Slack, with a live ops dashboard.</p>
+        <div class="decision"><b>Key decision</b>Built an interactive "submit a live ticket" demo panel so reviewers can see the full pipeline run in real time, not just read about it.</div>
+        <div class="stack-row">
+          <span class="chip">FastAPI</span><span class="chip">Claude Haiku</span><span class="chip">MongoDB</span><span class="chip">Slack webhook</span><span class="chip">18 tests</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><h3>Second brain RAG</h3><span class="card-tag">Personal project</span></div>
+        <p class="desc">A personal knowledge base with retrieval, streaming responses, and authenticated multi-user access.</p>
+        <div class="decision"><b>Key decision</b>Implemented SSE streaming and JWT auth from scratch to understand the full request lifecycle, not just call a library.</div>
+        <div class="stack-row">
+          <span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">sentence-transformers</span><span class="chip">JWT</span><span class="chip">SSE</span><span class="chip">Docker</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><h3>Research agent</h3><span class="card-tag">Personal project</span></div>
+        <p class="desc">A self-verifying research agent that searches, cross-checks, and streams its findings live.</p>
+        <div class="decision"><b>Key decision</b>Deliberately skipped LangChain — hand-rolled the orchestration for transparency and so every step is explainable in an interview.</div>
+        <div class="stack-row">
+          <span class="chip">DuckDuckGo</span><span class="chip">Claude API</span><span class="chip">PostgreSQL</span><span class="chip">SSE streaming</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Skills</div>
+      <h2>What I actually build with</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <h4>AI / LLM</h4>
+        <div class="chip-row">
+          <span class="chip">LangGraph</span><span class="chip">ChromaDB</span><span class="chip">Claude API</span><span class="chip">Gemini</span><span class="chip">Groq</span><span class="chip">RAG design</span><span class="chip">Embeddings</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h4>Backend</h4>
+        <div class="chip-row">
+          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">JWT auth</span><span class="chip">SSE streaming</span><span class="chip">pytest</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h4>Frontend</h4>
+        <div class="chip-row">
+          <span class="chip">React</span><span class="chip">Redux</span><span class="chip">Vite</span><span class="chip">Vanilla JS</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h4>ERP / other</h4>
+        <div class="chip-row">
+          <span class="chip">Odoo 14 &amp; 17</span><span class="chip">openpyxl</span><span class="chip">Docker</span><span class="chip">Render</span><span class="chip">Webhooks</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2>Let's build something.</h2>
+        <p>Open to full-time AI/GenAI engineering roles and freelance RAG / automation projects.</p>
+      </div>
+      <div class="hero-links" style="margin-bottom:0;">
+        <a class="btn primary" href="mailto:tannakomal06@gmail.com">tannakomal06@gmail.com</a>
+        <a class="btn" href="https://github.com/K-tanna" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Built and maintained by Komal Tanna · Ahmedabad, India</footer>
+
+</body>
+</html>
